@@ -1,0 +1,136 @@
+===================================================
+  TESTE DE INTEGRACAO - API HELPDESK MVC
+===================================================
+
+[1/15] Criando o primeiro usuario (TI)...
+{
+  "email": "joao.tecnico@cotemig.com.br",
+  "id": 1,
+  "nome": "Joao Tecnico",
+  "setor": "TI"
+}
+
+
+[2/15] Criando o segundo usuario (Vendas)...
+{
+  "email": "maria.vendas@cotemig.com.br",
+  "id": 2,
+  "nome": "Maria Solicitante",
+  "setor": "Vendas"
+}
+
+
+[3/15] Tentando criar usuario com email duplicado (Espera-se Erro)...
+{
+  "message": "E-mail já cadastrado"
+}
+
+
+[4/15] Tentando criar usuario com dados ausentes (Espera-se Erro)...
+{
+  "message": "Campos obrigatórios ausentes"
+}
+
+
+[5/15] Listando todos os usuarios cadastrados...
+[
+  {
+    "email": "joao.tecnico@cotemig.com.br",
+    "id": 1,
+    "nome": "Joao Tecnico",
+    "setor": "TI"
+  },
+  {
+    "email": "maria.vendas@cotemig.com.br",
+    "id": 2,
+    "nome": "Maria Solicitante",
+    "setor": "Vendas"
+  }
+]
+
+
+[6/15] Detalhando usuario ID 2...
+{
+  "email": "maria.vendas@cotemig.com.br",
+  "id": 2,
+  "nome": "Maria Solicitante",
+  "setor": "Vendas"
+}
+
+
+[7/15] Tentando criar chamado sem usuario associado existente (Espera-se Erro)...
+{
+  "message": "Usuário associado não existe"
+}
+
+
+[8/15] Tentando criar chamado com titulo muito curto (Espera-se Erro)...
+{
+  "message": "Título deve possuir pelo menos 5 caracteres"
+}
+
+
+[9/15] Tentando criar chamado com prioridade invalida (Espera-se Erro)...
+{
+  "message": "Prioridade inválida. Permitidos: Baixa, Média, Alta"
+}
+
+
+[10/15] Criando chamado valido para Maria Solicitante (ID 2)...
+{
+  "message": "Prioridade inválida. Permitidos: Baixa, Média, Alta"
+}
+
+
+[11/15] Iniciando o atendimento do chamado ID 1 (PATCH /iniciar)...
+{
+  "message": "Chamado não encontrado"
+}
+
+
+[12/15] Tentando transicao invalida (Aberto para Encerrado diretamente) (Espera-se Erro)...
+Criando novo chamado...
+{
+  "data_abertura": "2026-08-15T10:26:12.628826",
+  "data_fechamento": null,
+  "descricao": "Cadeira com regulagem quebrada no escritorio",
+  "id": 1,
+  "prioridade": "Baixa",
+  "status": "Aberto",
+  "tecnico_id": null,
+  "titulo": "Ajuste de Cadeira",
+  "usuario_id": 2
+}
+
+Tentando encerrar diretamente...
+{
+  "message": "Chamado não encontrado"
+}
+
+
+[13/15] Encerrando o chamado ID 1 (PATCH /encerrar)...
+{
+  "message": "O chamado só pode ser encerrado se estiver no status Em atendimento"
+}
+
+
+[14/15] Buscando estatisticas consolidadas do sistema...
+{
+  "abertos": 1,
+  "chamados": 1,
+  "em_atendimento": 0,
+  "encerrados": 0,
+  "usuarios": 2
+}
+
+
+[15/15] Tentando excluir usuario que possui chamados (Espera-se Erro)...
+{
+  "message": "Não é permitido excluir um usuário que possui chamados cadastrados"
+}
+
+
+===================================================
+  FIM DO TESTE DE INTEGRACAO
+===================================================
+Pressione qualquer tecla para continuar. . . 
